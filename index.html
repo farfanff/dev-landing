@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend Developer Landing Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --section: #151515;
+      --card: #1a1a1a;
+      --text: #f3f4f6;
+      --muted: #a3a3a3;
+      --accent: #6d8dff;
+      --line: #2a2a2a;
+      --line-strong: #3a3a3a;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3.8rem;
+      padding: 4.6rem 0 5rem;
+    }
+
+    section {
+      position: relative;
+      overflow: hidden;
+      background: var(--section);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2.8rem;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.25s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Sora", sans-serif;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      margin-bottom: 1.1rem;
+      max-width: 760px;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      margin-bottom: 1.6rem;
+      text-align: center;
+    }
+
+    p {
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3.4rem 2.4rem;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 1.9rem;
+      font-size: 1.02rem;
+      min-height: 3.2rem;
+    }
+
+    .tech-stack {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #c7d1f0;
+      margin: -0.8rem 0 1.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .typing::after {
+      content: "|";
+      margin-left: 2px;
+      color: var(--accent-2);
+      animation: blink 0.85s step-end infinite;
+    }
+
+    .btn {
+      display: inline-block;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.92rem 1.65rem;
+      font-family: "Sora", sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      color: #f5f7ff;
+      background: var(--accent);
+      border: 1px solid transparent;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+      background: #5f7ffc;
+      outline: none;
+    }
+
+    .btn.is-pressed {
+      transform: translateY(1px);
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.2rem;
+      justify-content: center;
+      align-items: stretch;
+      position: relative;
+      z-index: 1;
+    }
+
+    .services .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .projects .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.35rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      background: #1d1d1d;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .contact p {
+      max-width: 600px;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    @media (max-width: 900px) {
+      .services .grid,
+      .projects .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        gap: 2.4rem;
+      }
+
+      section {
+        padding: 2.05rem 1.25rem;
+      }
+
+      .hero {
+        padding: 2.45rem 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section id="home" class="hero reveal">
+      <h1>Frontend Developer &amp; Digital Designer</h1>
+      <p id="heroSubtitle" class="typing" data-text="I build modern, fast, and user-friendly websites using HTML, CSS, and JavaScript."></p>
+      <p class="tech-stack">HTML • CSS • JavaScript</p>
+      <a class="btn" href="#projects">View My Work</a>
+    </section>
+
+    <section id="services" class="services reveal">
+      <h2>Services</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Web Development</h3>
+          <p>I build responsive websites that work well on mobile, tablet, and desktop.</p>
+        </article>
+        <article class="card">
+          <h3>UI Design</h3>
+          <p>I design clean interfaces with clear navigation and a strong focus on usability.</p>
+        </article>
+        <article class="card">
+          <h3>Content Creation</h3>
+          <p>I create clear digital content for landing pages, product sections, and brand updates.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="projects reveal">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Studio Portfolio Site</h3>
+          <p>A personal portfolio built with a responsive layout, smooth interactions, and fast loading on all devices.</p>
+        </article>
+        <article class="card">
+          <h3>Interactive Product Landing</h3>
+          <p>A product landing page with clear sections, subtle animations, and performance-focused frontend code.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact reveal">
+      <h2>Let’s Work Together</h2>
+      <p>If you need a frontend developer for your next project, I’d be happy to help.</p>
+      <button class="btn" id="contactBtn" type="button">Contact Me</button>
+    </section>
+  </main>
+
+  <script>
+    const heroSubtitle = document.getElementById('heroSubtitle');
+    const sections = document.querySelectorAll('.reveal');
+    const buttons = document.querySelectorAll('.btn');
+    const anchorLinks = document.querySelectorAll('a[href^="#"]');
+
+    anchorLinks.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const targetId = link.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+
+        const target = document.querySelector(targetId);
+        if (!target) return;
+
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    sections.forEach((section, index) => {
+      section.style.transitionDelay = `${index * 90}ms`;
+      observer.observe(section);
+    });
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        button.classList.add('is-pressed');
+        setTimeout(() => button.classList.remove('is-pressed'), 140);
+      });
+    });
+
+    const subtitleText = heroSubtitle.dataset.text || '';
+    heroSubtitle.textContent = '';
+    let textIndex = 0;
+
+    function typeSubtitle() {
+      if (textIndex < subtitleText.length) {
+        heroSubtitle.textContent += subtitleText.charAt(textIndex);
+        textIndex += 1;
+        setTimeout(typeSubtitle, 28);
+        return;
+      }
+      heroSubtitle.classList.remove('typing');
+    }
+
+    setTimeout(typeSubtitle, 320);
+
+    document.getElementById('contactBtn').addEventListener('click', () => {
+      window.location.href = 'mailto:myemail@gmail.com';
+    });
+  </script>
+</body>
+</html>
